@@ -72,7 +72,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | Events reported | Feed events on the latest trade date, excluding the firm's ATS | `SUM(events)` | `DAILY_STATS` | Submission health | 542 on October 29 |
 | Check failures | Records failing a pre-submission rule | `SUM(check_failures)` | `CHECK_FAILURES`, `DAILY_STATS` | Submission health, Pre-submission checks | 38 on October 29 |
-| Regulator rejects | Feedback records for the trade date | `SUM(rejects)` | `CAT_FEEDBACK`, `DAILY_STATS` | Submission health | 38 on October 29; LNK-01 cluster on ALGO-X, Program Trading: 30 (story 1) |
+| Regulator rejects | Feedback records for the trade date | `SUM(rejects)` | `CAT_FEEDBACK`, `DAILY_STATS` | Submission health | 38 on October 29; LNK-01 cluster on ALGO-X, Program Trading: 30 across October 28 and 29 (story 1) |
 | Caught before submission | Rejects whose event a check had already flagged | `COUNT` of rejects with `EXISTS` in `CHECK_FAILURES` over all rejects for the date | `CAT_FEEDBACK`, `CHECK_FAILURES` | Submission health, Reject workbench | 38 of 38 on October 29 |
 | Repair backlog | CAT and CAIS rejects not yet repaired | `COUNT` where `status <> 'Repaired'` | `REPAIRS` | Submission health | 68 |
 | Oldest repair deadline | Due time for the oldest open trade date | Third trading day after trade date, 08:00 ET | `REPAIRS`, `CONFIG` | Submission health | October 28 rejects due November 2, 08:00 (15 open) |
