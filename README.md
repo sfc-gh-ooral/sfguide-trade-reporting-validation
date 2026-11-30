@@ -23,12 +23,7 @@ Information System (CAIS). A Snowflake example on synthetic data.
 | Anomaly monitor | Manager | Daily events and rejects per source system against a forecast band, with anomalies flagged |
 | Evidence | Compliance and audit | Every check run with rule versions, counts, and query IDs; every human decision, who made it, and whether AI assisted |
 
-**Story on this synthetic data set:** the health page shows a reject spike on the October 29 file;
-the workbench clusters it to one system and desk (ALGO-X, Program Trading) breaking route linkage;
-the order timeline shows the routed order ID lost its `PT-` prefix at the ATS; the AI explains the
-error code and suggests a repair; the analyst assigns and repairs the cluster; the CAIS conflict for
-one customer is resolved with an approved canonical record; and each decision lands in the evidence
-log. The planted stories are listed in [data/README.md](data/README.md).
+The synthetic data carries planted stories, including a reject spike on the October 29 file traced to one system and desk; see [data/README.md](data/README.md).
 
 ## Snowflake capabilities used (all run in Live mode)
 
@@ -42,11 +37,6 @@ log. The planted stories are listed in [data/README.md](data/README.md).
 | `AI_COMPLETE` | Reject explanation and suggested repair (default model `claude-sonnet-4-5`) |
 | `AI_SIMILARITY` | Matching CAIS customer records across accounts |
 | Git repository + `COPY FILES` | `setup.sql` loads the synthetic CSVs from this public repository |
-
-`MATCH_RECOGNIZE` is a natural fit for order lifecycle checks, but Snowflake
-rejects `MATCH_RECOGNIZE` in a Dynamic Table definition ("Object ref values of type
-MATCH_RECOGNIZE_CLAUSE not supported"), so the sequence check uses window functions instead. A
-Cortex Agent ("why did yesterday's rejects spike?") is not included.
 
 ## Prerequisites
 
@@ -143,9 +133,21 @@ rows. Delete `.env.local` and your key if you created one only for this example.
 - "Add a rule to the library for late reporting by event type, with tests, and include it in `RUN_CHECKS`."
 - "Tune `VOLUME_MODEL` for my daily volumes and explain the false-positive trade-off of the prediction interval."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Checks before submission.** Dynamic tables run the rule library (`CHECK_FAILURES`) and reconcile the books to the feed (`BOOKS_RECON`); `RUN_CHECKS` logs counts, rule versions, and query IDs.
+- **Data quality and anomalies.** Data metric functions measure the feed per trade date, and `SNOWFLAKE.ML.ANOMALY_DETECTION` flags unusual daily volumes and rejects.
+- **AI suggests, people decide.** Cortex Search and `AI_COMPLETE` explain reject clusters, `AI_SIMILARITY` matches customer records, and every repair or approval is logged.
+- **Split data layer.** Screens read through `lib/trv-data.ts`: bundled JSON in Sample mode, `lib/live-data.ts` with bind variables in Live mode.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Project layout
 
 ```
+BUILD-GUIDE.md  Architecture, KPI definitions, build with CoCo, map your data
 app/            Next.js screens and the /api/data route
 components/     Shell, Sample/Live switch, staged AI progress, shared UI
 lib/            Data interface, live (Snowflake) and sample sources, shared rules
