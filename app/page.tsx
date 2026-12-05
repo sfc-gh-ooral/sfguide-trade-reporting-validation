@@ -97,7 +97,7 @@ export default function HealthPage() {
       <div className="grid lg:grid-cols-5 gap-4">
         <Panel className="lg:col-span-3" eyebrow="Daily files" title="Last eight trade dates" pad={false}>
           <div className="scroller">
-            <table className="tbl">
+            <table className="tbl tbl-stack">
               <thead><tr>
                 <SortTh k="trade_date" label="Trade date" s={sort} /><SortTh k="events" label="Events" s={sort} /><SortTh k="check_failures" label="Check fails" s={sort} />
                 <SortTh k="rejects" label="Rejects" s={sort} /><th>Top error</th></tr></thead>

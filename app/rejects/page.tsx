@@ -49,7 +49,7 @@ function ClusterPanel({ c, onDone }: { c: Cluster; onDone: () => void }) {
         right={ai?.source === 'mock' ? <SampleAiBadge /> : ai ? <SourceBadge p={ai} /> : <><PoweredBy>Cortex Search</PoweredBy><PoweredBy>AI_COMPLETE</PoweredBy></>}>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {[['Rejects', c.count], ['Still open', c.open + c.assigned], ['Caught by a check', c.caught]].map(([k, v]) => (
-            <div key={k} className="rounded-lg p-2.5" style={{ background: 'var(--surface-2)' }}><div className="eyebrow !text-[9.5px]">{k}</div><div className="mono text-lg font-semibold">{v}</div></div>
+            <div key={k} className="rounded-lg p-2.5" style={{ background: 'var(--surface-2)' }}><div className="eyebrow !text-[11px]">{k}</div><div className="mono text-lg font-semibold">{v}</div></div>
           ))}
         </div>
         <p className="text-[13px] text-2 mb-4">{c.error_text}. Trade dates {dates}.</p>
@@ -62,18 +62,18 @@ function ClusterPanel({ c, onDone }: { c: Cluster; onDone: () => void }) {
         {aiError && <p role="alert" className="text-sm" style={{ color: 'var(--coral)' }}>{aiError}</p>}
         {ai && (
           <div className="ai-panel fade-up">
-            <div className="flex items-center justify-between gap-2 mb-2 flex-wrap"><span className="eyebrow !text-[10.5px]" style={{ color: 'var(--violet)' }}>What happened</span>
+            <div className="flex items-center justify-between gap-2 mb-2 flex-wrap"><span className="eyebrow !text-[11px]" style={{ color: 'var(--violet)' }}>What happened</span>
               {ai.source === 'snowflake' && <span className="mono text-[11px] muted">{ai.model} · {ai.latencyMs?.toLocaleString()} ms</span>}</div>
             <StreamText text={ai.text} onDone={() => setStreamed(true)} />
             {streamed && ai.repair && (
               <div className="mt-4 fade-up">
-                <div className="flex items-center gap-2 mb-1"><span className="eyebrow !text-[10.5px]" style={{ color: 'var(--violet)' }}>Suggested repair</span><Tag tone="ai">AI suggestion · needs review</Tag></div>
+                <div className="flex items-center gap-2 mb-1"><span className="eyebrow !text-[11px]" style={{ color: 'var(--violet)' }}>Suggested repair</span><Tag tone="ai">AI suggestion · needs review</Tag></div>
                 <Markdown text={ai.repair} />
               </div>
             )}
             {streamed && (
               <div className="mt-4 fade-up">
-                <div className="eyebrow !text-[10px] mb-1.5">Sources · Cortex Search over the illustrative FAQ</div>
+                <div className="eyebrow !text-[11px] mb-1.5">Sources · Cortex Search over the illustrative FAQ</div>
                 <div className="flex gap-2 flex-wrap">{ai.sources.map((s, i) => (
                   <span key={s.title} className="pill" style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--text-2)' }}>
                     <BookOpen className="w-3 h-3" aria-hidden /><span className="mono">[{i + 1}]</span> {s.title}{s.error_code ? ` · ${s.error_code}` : ''}</span>))}</div>

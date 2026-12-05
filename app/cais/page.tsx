@@ -123,7 +123,7 @@ function SimpleRepair({ issue, onDone }: { issue: CaisIssue; onDone: () => void 
       <dl className="grid sm:grid-cols-3 gap-3 mb-4">
         {[['Customer', `${r.name} (${r.customer_id})`, undefined], ['Account', `${r.account_id} · ${r.account_type}`, undefined],
           ['Large trader ID', r.large_trader_id ?? 'missing', bad('CA-11')], ['Address', `${r.address}, ${r.city} ${r.state} ${r.postal_code}`, bad('CA-12')]].map(([k, v, st]) => (
-          <div key={String(k)} className="rounded-lg p-3" style={{ background: 'var(--surface-2)' }}><dt className="eyebrow !text-[9.5px]">{k as string}</dt><dd className="text-[13px] mt-1" style={st as never}>{v as string}</dd></div>
+          <div key={String(k)} className="rounded-lg p-3" style={{ background: 'var(--surface-2)' }}><dt className="eyebrow !text-[11px]">{k as string}</dt><dd className="text-[13px] mt-1" style={st as never}>{v as string}</dd></div>
         ))}
       </dl>
       {issue.status === 'Repaired' ? <p className="text-[13px] flex gap-2 items-center"><StatusTag status="Repaired" />{issue.repair_note}</p> : (
