@@ -46,7 +46,7 @@ export default function EvidencePage() {
       <Panel eyebrow="Human in the loop" title="Decision log" right={<Segmented label="Filter decisions" value={ai} onChange={setAi} options={[{ value: 'all', label: 'All' }, { value: 'ai', label: 'AI assisted' }]} />} pad={false}>
         {d.approvals.length === 0 ? <Empty icon={<FileCheck2 className="w-5 h-5" />} title="No decisions yet">Assign or repair rejects in the workbench, or approve a canonical customer record, and they appear here.</Empty> : (
           <div className="scroller">
-            <table className="tbl">
+            <table className="tbl tbl-stack">
               <thead><tr><th>When</th><th>Action</th><th>Object</th><th>Records</th><th>Note</th><th>AI assisted</th><th>By</th></tr></thead>
               <tbody>{d.approvals.filter((a) => ai === 'all' || a.ai_assisted).map((a, i) => (
                 <tr key={i}>
@@ -66,7 +66,7 @@ export default function EvidencePage() {
 
       <Panel eyebrow="Control runs" title="Check run log" right={<><Segmented label="Filter rule" value={rule} onChange={setRule} options={[{ value: 'all', label: 'All rules' }, ...ruleIds.map((r) => ({ value: r, label: r }))]} /><PoweredBy>Data metric functions</PoweredBy></>} pad={false}>
         <div className="scroller max-h-[30rem]">
-          <table className="tbl">
+          <table className="tbl tbl-stack">
             <thead><tr><th>Run</th><th>Trade date</th><th>Rule</th><th>Version</th><th>Checked</th><th>Failures</th><th>Query ID</th><th>Run at</th><th>Trigger</th></tr></thead>
             <tbody>{d.runs.filter((r) => rule === 'all' || r.rule_id === rule).slice(0, 120).map((r) => (
               <tr key={r.run_id + r.rule_id}>

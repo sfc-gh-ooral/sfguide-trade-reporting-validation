@@ -79,6 +79,16 @@ export default function Shell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   const active = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href) || (href === '/checks' && pathname.startsWith('/order')));
+  useEffect(() => {
+    const label = () => document.querySelectorAll('table.tbl-stack').forEach((t) => {
+      const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent?.trim() ?? '');
+      t.querySelectorAll('tbody tr').forEach((r) => r.querySelectorAll('td').forEach((c, i) => { if (c.dataset.label !== heads[i]) c.dataset.label = heads[i] ?? ''; }));
+    });
+    label();
+    const mo = new MutationObserver(label);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [pathname]);
 
   return (
     <div className="min-h-screen flex flex-col">

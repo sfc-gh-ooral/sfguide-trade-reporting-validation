@@ -87,7 +87,22 @@ files from `docs/fonts/`, with the license). No CDN.
   skeletons while loading, a drawer that slides in, and AI text that streams in word by word after
   staged steps. All motion stops under `prefers-reduced-motion`.
 
+## Phone and accessibility
+
+- Below 768 px, wide tables (`tbl-stack`) stack into one card per row with the column name beside each
+  value, so key numbers never hide behind horizontal scroll. Column labels are copied from the header
+  cells in `components/Shell.tsx`. Sorting on the daily-files table is a desktop control. The order
+  timeline is a chart and scrolls inside its own panel.
+- The page itself never scrolls sideways at 390 px; the header drops the "reporting desk" tagline under
+  440 px.
+- Minimum text size is 11 px (labels, table heads, chart ticks, timeline labels).
+- Every dialog and drawer closes on Escape (`lib/use-dialog-keys.ts` moves focus in and returns it to the
+  opener). Timeline events are focusable and show their details on focus, not only on hover.
+- Legend and caption text uses `--text-2` or `--muted`, never a series colour, to keep AA contrast.
+
 ## How this differs from the catalog
+
+
 
 Reviewed on 2026-11-20: Odometer (auto finance), Workforce Intelligence, Trade Surveillance, AML
 Transaction Monitoring, Credit Risk Model Studio, Cross-Border FX and Cyber Risk Copilot, landing pages

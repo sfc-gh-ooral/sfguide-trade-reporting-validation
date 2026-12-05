@@ -195,13 +195,16 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 /** Right-hand detail drawer on phones and tablets; inline column on wide screens. */
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const ref = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; });
   useEffect(() => {
     if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
     ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseRef.current(); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+    return () => { window.removeEventListener('keydown', onKey); opener?.focus?.(); };
+  }, [open]);
   return (
     <>
       <div className="hidden xl:block min-w-0">{children}</div>

@@ -17,7 +17,7 @@ export function Wordmark() {
       <LogoMark />
       <span className="leading-none">
         <span className="display text-[17px] font-semibold block">Cadrel</span>
-        <span className="eyebrow !text-[9.5px] !tracking-[.16em]">reporting desk</span>
+        <span className="eyebrow !text-[11px] !tracking-[.16em] hidden min-[440px]:block">reporting desk</span>
       </span>
     </span>
   );

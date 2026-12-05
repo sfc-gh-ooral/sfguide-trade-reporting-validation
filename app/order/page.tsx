@@ -33,7 +33,7 @@ function Timeline({ d }: { d: OrderTimeline }) {
   const hp = pts.find((p) => p.id === hover);
   return (
     <div className="scroller">
-      <div className="relative min-w-[640px]">
+      <div className="relative min-w-[820px]">
       <svg viewBox={`0 0 ${W} ${TOP + LH * 3 + 6}`} className="w-full" role="img"
         aria-label={`Timeline of ${pts.length} events in time order. ${pts.filter((p) => p.bad).map((p) => `${p.label} ${p.id} at ${clock(p.ts)} is flagged`).join('. ') || 'No events flagged.'}`}>
         {LANES.map((l, i) => (
@@ -43,14 +43,17 @@ function Timeline({ d }: { d: OrderTimeline }) {
           </g>
         ))}
         {newIdx >= 0 && <g><line x1={x(newIdx)} x2={x(newIdx)} y1={8} y2={TOP + LH * 3 - 8} stroke="var(--signal)" strokeDasharray="3 4" />
-          <text x={x(newIdx)} y={14} fontSize="10" textAnchor="middle" fill="var(--signal)" fontFamily="var(--font-plex-mono)">order NEW</text></g>}
+          <text x={x(newIdx)} y={14} fontSize="11" textAnchor="middle" fill="var(--signal)" fontFamily="var(--font-plex-mono)">order NEW</text></g>}
         {pts.slice(1).map((p, i) => <line key={`l${p.id}`} x1={x(i)} y1={y(pts[i].lane)} x2={x(i + 1)} y2={y(p.lane)} stroke="var(--line-strong)" strokeWidth={1.2} />)}
         {pts.map((p, i) => (
-          <g key={p.id} onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(undefined)} onClick={() => setHover(p.id)} style={{ cursor: 'default' }}>
+          <g key={p.id} onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(undefined)} onClick={() => setHover(p.id)}
+            tabIndex={0} role="button" aria-label={`${p.label} ${p.id} at ${clock(p.ts)}${p.bad ? ', flagged' : ''}`}
+            onFocus={() => setHover(p.id)} onBlur={() => setHover(undefined)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHover(p.id); } }} style={{ cursor: 'default' }}>
             {p.bad && <circle cx={x(i)} cy={y(p.lane)} r={13} fill="var(--coral)" opacity={0.18} />}
             <circle cx={x(i)} cy={y(p.lane)} r={7} fill={p.bad ? 'var(--coral)' : p.lane === 1 ? 'var(--violet)' : p.lane === 2 ? 'var(--mint)' : 'var(--ice)'} stroke="var(--surface)" strokeWidth={2} />
-            <text x={x(i)} y={y(p.lane) - 13} fontSize="10.5" textAnchor="middle" fill="var(--text)" fontWeight={600} fontFamily="var(--font-plex-mono)">{p.label}</text>
-            <text x={x(i)} y={y(p.lane) + 22} fontSize="9.5" textAnchor="middle" fill={p.bad ? 'var(--coral)' : 'var(--muted)'} fontFamily="var(--font-plex-mono)">{clock(p.ts)}</text>
+            <text x={x(i)} y={y(p.lane) - 13} fontSize="11" textAnchor="middle" fill="var(--text)" fontWeight={600} fontFamily="var(--font-plex-mono)">{p.label}</text>
+            <text x={x(i)} y={y(p.lane) + 22} fontSize="11" textAnchor="middle" fill={p.bad ? 'var(--coral)' : 'var(--muted)'} fontFamily="var(--font-plex-mono)">{clock(p.ts)}</text>
           </g>
         ))}
       </svg>
@@ -61,7 +64,7 @@ function Timeline({ d }: { d: OrderTimeline }) {
         </div>); })()}
       </div>
       <div className="flex items-center justify-between gap-3 flex-wrap text-[11.5px] muted mt-1">
-        <span>{hp ? <span className="mono" style={{ color: 'var(--text)' }}>{hp.id} · {hp.label} · {clock(hp.ts)} · {hp.sub}</span> : 'Hover an event for details. Spacing shows order, not elapsed time.'}</span>
+        <span>{hp ? <span className="mono" style={{ color: 'var(--text)' }}>{hp.id} · {hp.label} · {clock(hp.ts)} · {hp.sub}</span> : 'Hover, focus or tap an event for details. Spacing shows order, not elapsed time.'}</span>
         <span className="flex gap-3"><span><span style={{ color: 'var(--coral)' }}>●</span> flagged or rejected</span><span><span style={{ color: 'var(--signal)' }}>┊</span> the order&apos;s NEW event</span></span>
       </div>
     </div>
@@ -97,7 +100,7 @@ function Order() {
             <div className="grid gap-3">
               {[['Firm ROUTE · routed order ID', route.routed_order_id], ['ATS NEW · routed order ID', dest?.routed_order_id ?? 'no ATS event']].map(([k, v], i) => (
                 <div key={k} className="rounded-lg p-3" style={{ background: 'var(--surface-2)', border: `1px solid ${!linked && i === 1 ? 'color-mix(in srgb, var(--coral) 50%, transparent)' : 'var(--line)'}` }}>
-                  <div className="eyebrow !text-[10px]">{k}</div>
+                  <div className="eyebrow !text-[11px]">{k}</div>
                   <div className="mono text-[16px] font-medium mt-1 break-all" style={!linked && i === 1 ? { color: 'var(--coral)' } : undefined}>{v}</div>
                 </div>
               ))}
@@ -130,7 +133,7 @@ function Order() {
 
       <Panel eyebrow="Reporting feed" title="Events as reported" pad={false}>
         <div className="scroller">
-          <table className="tbl">
+          <table className="tbl tbl-stack">
             <thead><tr><th>Step</th><th>Event</th><th>Type</th><th>Event time</th><th>Qty</th><th>Price</th><th>Destination</th><th>Routed ID</th><th>Submitted</th></tr></thead>
             <tbody>
               {[...d.events, ...d.destEvents].sort((a, b) => a.step_seq - b.step_seq).map((e) => {
