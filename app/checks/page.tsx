@@ -34,7 +34,7 @@ function Records({ ruleId, tradeDate }: { ruleId: string; tradeDate: string }) {
           <input className="input !pl-8 w-56 max-w-full" placeholder="Filter by ID, desk, system" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </div>
       <div className="scroller max-h-[26rem] rounded-lg" style={{ border: '1px solid var(--line)' }}>
-        <table className="tbl">
+        <table className="tbl tbl-stack">
           <thead><tr><th>Record</th><th>Order</th><th>System · desk</th>{keys.map((k) => <th key={k}>{k.replace(/_/g, ' ')}</th>)}</tr></thead>
           <tbody>
             {rows.map((x) => (
@@ -130,14 +130,14 @@ function Checks() {
                 <XAxis dataKey="source_system" tick={AXIS} tickLine={false} axisLine={{ stroke: 'var(--line)' }} />
                 <YAxis tick={AXIS} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={TIP} cursor={{ fill: 'color-mix(in srgb, var(--surface-2) 70%, transparent)' }} />
-                <Legend wrapperStyle={{ fontSize: 11.5 }} iconType="circle" iconSize={8} />
+                <Legend wrapperStyle={{ fontSize: 11.5 }} iconType="circle" iconSize={8} formatter={(v) => <span style={{ color: 'var(--text-2)' }}>{v}</span>} />
                 <Bar dataKey="books_executions" name="In the books" fill="var(--line-strong)" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="reported_executions" name="Reported to CAT" fill="var(--ice)" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="scroller rounded-lg" style={{ border: '1px solid var(--line)' }}>
-            <table className="tbl">
+            <table className="tbl tbl-stack">
               <thead><tr><th>System</th><th>Books</th><th>Reported</th><th>Missing</th><th>Complete</th></tr></thead>
               <tbody>
                 {d.recon.map((r) => (

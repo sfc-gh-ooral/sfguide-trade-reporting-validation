@@ -5,6 +5,7 @@
 import { Database, FlaskConical, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { HOSTED_EXAMPLE } from '@/lib/hosted';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 import { type Mode, preferSample, setPreferredMode } from '@/lib/mode';
 
 const REPO = 'https://github.com/sfc-gh-ooral/sfguide-trade-reporting-validation';
@@ -13,6 +14,7 @@ export function ModeChip({ onMode }: { onMode?: (m: Mode) => void } = {}) {
   const [configured, setConfigured] = useState<boolean>();
   const [mode, setMode] = useState<Mode>();
   const [help, setHelp] = useState(false);
+  useDialogKeys(help, () => setHelp(false));
 
   useEffect(() => {
     const done = (c: boolean) => { const m: Mode = c && !preferSample() ? 'live' : 'sample'; setConfigured(c); setMode(m); onMode?.(m); };
