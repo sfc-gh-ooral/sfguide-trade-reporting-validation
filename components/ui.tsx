@@ -4,6 +4,7 @@
 // streamed AI text, and a tiny markdown renderer for AI output (text is escaped by React).
 import { ArrowDown, ArrowUp, ArrowUpDown, Bot, Database, Snowflake, Timer, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 import type { Provenance } from '@/lib/types';
 
 export function Panel({ title, eyebrow, right, children, className = '', pad = true }: { title?: ReactNode; eyebrow?: string; right?: ReactNode; children: ReactNode; className?: string; pad?: boolean }) {
@@ -194,17 +195,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 /** Right-hand detail drawer on phones and tablets; inline column on wide screens. */
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const onCloseRef = useRef(onClose);
-  useEffect(() => { onCloseRef.current = onClose; });
-  useEffect(() => {
-    if (!open) return;
-    const opener = document.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseRef.current(); };
-    window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); opener?.focus?.(); };
-  }, [open]);
+  useDialogKeys(open, onClose);
   return (
     <>
       <div className="hidden xl:block min-w-0">{children}</div>
@@ -213,7 +204,7 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
           <button className="absolute inset-0 bg-black/55" aria-label="Close details" onClick={onClose} tabIndex={-1} />
           <div className="drawer relative w-full sm:w-[36rem] max-w-full h-full overflow-y-auto p-3 sm:p-4" style={{ background: 'var(--bg)', borderLeft: '1px solid var(--line)' }}>
             <div className="flex items-center justify-between mb-3"><span className="eyebrow">{title}</span>
-              <button ref={ref} className="btn btn-sm" onClick={onClose}><X className="w-3.5 h-3.5" aria-hidden />Close</button></div>
+              <button className="btn btn-sm" onClick={onClose}><X className="w-3.5 h-3.5" aria-hidden />Close</button></div>
             {children}
           </div>
         </div>

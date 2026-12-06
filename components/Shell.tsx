@@ -5,13 +5,14 @@
 import { Activity, AlarmClock, FileCheck2, Gauge, ListChecks, Menu, Moon, Sun, UserRound, Users, Wrench, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { countdown, dayLong, stamp } from '@/components/fmt';
 import { Wordmark } from '@/components/Logo';
 import { ModeChip } from '@/components/ModeChip';
 import { tradingDaysAfter } from '@/lib/build';
 import { data } from '@/lib/client';
 import { HOSTED_EXAMPLE } from '@/lib/hosted';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 import type { Health } from '@/lib/types';
 
 const REPO = 'https://github.com/sfc-gh-ooral/sfguide-trade-reporting-validation';
@@ -71,13 +72,7 @@ function DeadlineStrip() {
 export default function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); } };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  useDialogKeys(open, () => setOpen(false));
   const active = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href) || (href === '/checks' && pathname.startsWith('/order')));
   useEffect(() => {
     const label = () => document.querySelectorAll('table.tbl-stack').forEach((t) => {
@@ -113,7 +108,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             </span>
             <ModeChip />
             <ThemeToggle />
-            <button ref={toggleRef} className="btn btn-sm !px-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-nav"><Menu className="w-4 h-4" aria-hidden /></button>
+            <button className="btn btn-sm !px-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-nav"><Menu className="w-4 h-4" aria-hidden /></button>
           </div>
         </div>
       </header>
@@ -121,7 +116,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         <div className="lg:hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu">
           <button className="absolute inset-0 bg-black/55" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} />
           <nav id="mobile-nav" aria-label="Main" className="drawer absolute right-0 top-0 h-full w-72 max-w-[85vw] p-4 flex flex-col gap-1" style={{ background: 'var(--surface)', borderLeft: '1px solid var(--line)' }}>
-            <div className="flex items-center justify-between mb-3"><Wordmark /><button autoFocus className="btn btn-sm !px-2" onClick={() => setOpen(false)} aria-label="Close menu"><X className="w-4 h-4" aria-hidden /></button></div>
+            <div className="flex items-center justify-between mb-3"><Wordmark /><button className="btn btn-sm !px-2" onClick={() => setOpen(false)} aria-label="Close menu"><X className="w-4 h-4" aria-hidden /></button></div>
             {NAV.map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={active(href) ? 'page' : undefined}
                 className="flex items-center gap-3 px-3 h-11 rounded-lg text-sm font-medium no-underline"
